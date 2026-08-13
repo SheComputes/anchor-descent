@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn gradient descent by guiding a boat to the lowest point of an underwater loss landscape.">
+  <title>Anchor Descent | WeCompute</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="https://shecomputes.github.io/" aria-label="SheComputes home">
+      <span class="brand-mark" aria-hidden="true">SC</span>
+      <span><strong>SheComputes</strong><small>WeCompute interactive</small></span>
+    </a>
+    <a class="back-link" href="https://shecomputes.github.io/">Back to SheComputes</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Learn by steering</p>
+      <h1>Anchor Descent</h1>
+      <p>Guide the boat to the deepest point of the loss landscape. Drop the anchor to measure the slope, then use gradient descent to choose the next position.</p>
+    </section>
+
+    <section class="game-shell" aria-labelledby="game-title">
+      <div class="game-heading">
+        <div>
+          <h2 id="game-title">Find the minimum</h2>
+          <p id="instruction">First, drop the anchor to measure the loss and gradient.</p>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">Ready</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="500" aria-label="A boat floating above an underwater loss landscape"></canvas>
+      </div>
+
+      <div class="readouts" aria-label="Current gradient descent values">
+        <div><span>Parameter x</span><strong id="x-value">−1.50</strong></div>
+        <div><span>Loss L(x)</span><strong id="loss-value">4.62</strong></div>
+        <div><span>Gradient</span><strong id="gradient-value">−4.30</strong></div>
+        <div><span>Steps</span><strong id="steps-value">0</strong></div>
+      </div>
+
+      <div class="controls">
+        <label class="slider-control" for="learning-rate">
+          <span>Learning rate <output id="learning-rate-value" for="learning-rate">0.20</output></span>
+          <input id="learning-rate" type="range" min="0.05" max="1.25" value="0.20" step="0.05">
+          <span class="range-labels"><small>Careful</small><small>Bold</small></span>
+        </label>
+        <div class="button-row">
+          <button class="secondary" id="anchor-button" type="button">Drop anchor</button>
+          <button class="primary" id="step-button" type="button" disabled>Take one step</button>
+          <button class="secondary" id="auto-button" type="button" disabled>Auto sail</button>
+          <button class="text-button" id="reset-button" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="lesson-title">
+      <div>
+        <p class="eyebrow">What is happening?</p>
+        <h2 id="lesson-title">The math beneath the water</h2>
+      </div>
+      <div class="lesson-grid">
+        <article><span>1</span><h3>Measure</h3><p>The anchor finds the loss at the boat’s current parameter.</p></article>
+        <article><span>2</span><h3>Find the slope</h3><p>The gradient points uphill, toward increasing loss.</p></article>
+        <article><span>3</span><h3>Move downhill</h3><p>We update <code>x ← x − learning rate × gradient</code>.</p></article>
+      </div>
+      <p class="tip"><strong>Experiment:</strong> Try a very high learning rate. Does the boat settle at the minimum, oscillate, or overshoot?</p>
+    </section>
+  </main>
+
+  <footer>Created for WeCompute, an initiative of SheComputes.</footer>
+  <script src="game.js"></script>
+</body>
+</html>
